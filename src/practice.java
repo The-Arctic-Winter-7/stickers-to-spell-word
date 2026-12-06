@@ -4,9 +4,15 @@ import java.util.*;
 public class practice {
 
     public static void main(String[] args) {
-        String[] stickers = {"a", "a".repeat(10), "a".repeat(50), "a".repeat(100)};
+        String[] stickers = {
+            "a".repeat(200),
+            "a".repeat(100),
+            "a".repeat(50),
+            "a".repeat(10),
+            "a"
+        };
         long lastTime = System.nanoTime();
-        System.out.println(stickerCountOLD("a".repeat(100), stickers));
+        System.out.println(stickerCount("a".repeat(200), stickers));
         System.out.println("Process finished in " + ((System.nanoTime() - lastTime) / 1000000.0) + " milliseconds.");
     }
 
@@ -61,6 +67,9 @@ public class practice {
                 continue;
             }
             min = Math.min(min, 1 + remainder);
+            if (min == 1) {
+                break;
+            }
         }
         int result = min == Integer.MAX_VALUE ? -1 : min;
         memo.put(target, result);
