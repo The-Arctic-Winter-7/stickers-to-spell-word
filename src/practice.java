@@ -1,3 +1,4 @@
+
 import java.util.*;
 
 public class practice {
@@ -10,14 +11,18 @@ public class practice {
     }
 
     public static int stickerCount(String target, String[] stickerSets) {
-        return stickerCount(target, stickerSets, new HashMap<>());
+        String[] fixedSet = new String[stickerSets.length];
+        for (int i = 0; i < stickerSets.length; i++) {
+            fixedSet[i] = stickerSets[i].trim().toLowerCase();
+        }
+        return stickerCount(target.trim().toLowerCase(), fixedSet, new HashMap<>());
     }
 
     private static int stickerCount(String target, String[] stickerSets, HashMap<String, Integer> memo) {
-        if (target.trim().equals("")) {
+        if (target.equals("")) {
             return 0;
         }
-        if (stickerSets.length == 0 || (stickerSets.length == 1 && stickerSets[0].trim().equals(""))) {
+        if (stickerSets.length == 0 || (stickerSets.length == 1 && stickerSets[0].equals(""))) {
             throw new IllegalArgumentException("You must provide at least one sticker set.");
         }
         if (memo.containsKey(target)) {
@@ -26,28 +31,25 @@ public class practice {
         int min = Integer.MAX_VALUE;
         for (int i = 0; i < stickerSets.length; i++) {
             HashMap<Character, Integer> stickerFrequency = new HashMap<>();
-            ArrayList<Character> targetCharacterArray = new ArrayList<>();
-            stickerSets[i] = stickerSets[i].toLowerCase();
+            //ArrayList<Character> targetCharacterArray = new ArrayList<>();
+            StringBuilder newTargetArray = new StringBuilder();
             for (int j = 0; j < stickerSets[i].length(); j++) {
                 stickerFrequency.put(stickerSets[i].charAt(j), stickerFrequency.getOrDefault(stickerSets[i].charAt(j), 0) + 1);
             }
             for (char letter : target.toLowerCase().toCharArray()) {
                 if (stickerFrequency.getOrDefault(letter, 0) == 0 && letter != ' ') {
-                    targetCharacterArray.add(letter);
+                    newTargetArray.append(letter);
                     continue;
                 } else if (letter == ' ') {
                     continue;
                 }
                 stickerFrequency.put(letter, stickerFrequency.get(letter) - 1);
             }
-            StringBuilder newTarget = new StringBuilder(targetCharacterArray.size());
-            for (Character c : targetCharacterArray) {
-                newTarget.append(c);
-            }
+            String newTarget = newTargetArray.toString();
             if (newTarget.length() >= target.length()) {
                 continue;
             }
-            int remainder = stickerCount(newTarget.toString(), stickerSets, memo);
+            int remainder = stickerCount(newTarget, stickerSets, memo);
             if (remainder == -1) {
                 continue;
             }
@@ -57,6 +59,7 @@ public class practice {
         memo.put(target, result);
         return result;
     }
+
     public static int stickerCountOLD(String target, String[] stickerSets) {
         if (target.trim().equals("")) {
             return 0;
